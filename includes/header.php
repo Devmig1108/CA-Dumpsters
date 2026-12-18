@@ -1,6 +1,4 @@
 <?php
-// 1. Define your Base URL for the demo environment. 
-// When you go live on the root domain, just change this to: $baseURL = '';
 $baseURL = '/';
 
 // Dynamic SEO Variables
@@ -11,9 +9,13 @@ if (!isset($metaDescription)) {
     $metaDescription = "El Paso's most affordable residential roll-off dumpster rentals. Driveway-friendly delivery, flat-rate pricing, and hassle-free pickup in El Paso & Santa Teresa.";
 }
 
-// Generate the dynamic Canonical URL for the current page
-// We also prepend the baseURL here so the canonical tags are accurate on the demo!
-$currentURL = $baseURL . str_replace($baseURL, '', $_SERVER['REQUEST_URI']);
+// Each public PHP page is served by its directory's index.php.
+// SCRIPT_NAME excludes campaign query parameters and does not change the request.
+$siteOrigin = 'https://ca-dumpsters.com';
+$pageDirectory = trim(dirname($_SERVER['SCRIPT_NAME']), '/');
+$canonicalPath = $pageDirectory === '' ? '/' : '/' . $pageDirectory . '/';
+$currentURL = $siteOrigin . $canonicalPath;
+$excludeFromSearch = $canonicalPath === '/el-paso-dumpster-rental/';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,19 +25,23 @@ $currentURL = $baseURL . str_replace($baseURL, '', $_SERVER['REQUEST_URI']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <title><?php echo $pageTitle; ?></title>
-    <meta name="description" content="<?php echo $metaDescription; ?>">
+    <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?></title>
+    <meta name="description" content="<?php echo htmlspecialchars($metaDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>">
     <meta name="keywords"
         content="dumpster rental El Paso, roll off dumpsters, residential dumpster rental, cheap dumpsters El Paso, yard waste removal, C&A Dumpsters">
     <meta name="author" content="C&A Dumpsters">
 
-    <link rel="canonical" href="<?php echo $currentURL; ?>">
+    <?php if ($excludeFromSearch): ?>
+    <meta name="robots" content="noindex, follow">
+    <?php else: ?>
+    <link rel="canonical" href="<?php echo htmlspecialchars($currentURL, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>">
+    <?php endif; ?>
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="<?php echo $currentURL; ?>">
-    <meta property="og:title" content="<?php echo $pageTitle; ?>">
-    <meta property="og:description" content="<?php echo $metaDescription; ?>">
-    <meta property="og:image" content="/<?php echo $baseURL; ?>images/hero.jpg">
+    <meta property="og:url" content="<?php echo htmlspecialchars($currentURL, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>">
+    <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($metaDescription, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>">
+    <meta property="og:image" content="https://ca-dumpsters.com/images/hero.jpg">
 
     <link rel="icon" type="image/png" href="<?php echo $baseURL; ?>images/logo.png">
 
@@ -64,9 +70,9 @@ $currentURL = $baseURL . str_replace($baseURL, '', $_SERVER['REQUEST_URI']);
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             "name": "C&A Dumpsters",
-            "image": "https://www.ca-dumpsters.com/images/logo.png",
-            "@id": "https://www.ca-dumpsters.com",
-            "url": "https://www.ca-dumpsters.com",
+            "image": "https://ca-dumpsters.com/images/logo.png",
+            "@id": "https://ca-dumpsters.com/",
+            "url": "https://ca-dumpsters.com/",
             "telephone": "915-383-4682",
             "email": "ca.dumpsters.ep@gmail.com",
             "address": {
